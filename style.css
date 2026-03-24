@@ -1,0 +1,21 @@
+img {
+  width: 100%;
+}
+.tarolo {
+  display: flex;
+  gap: 20px; 
+  flex-wrap: wrap;
+  padding: 20px;
+}
+.kartya {
+  width: 300px;
+  border: 1px solid gray;
+}
+.kartya p {
+    padding: 20px 15px;
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: #333333;
+    text-align: center;
+}
