@@ -3,7 +3,7 @@ img {
 }
 .tarolo {
   display: flex;
-  gap: 20px; 
+  gap: 20px;
   flex-wrap: wrap;
   padding: 20px;
 }
@@ -12,10 +12,29 @@ img {
   border: 1px solid gray;
 }
 .kartya p {
-    padding: 20px 15px;
-    margin: 0;
-    font-size: 1.1rem;
-    font-weight: 500;
-    color: #333333;
-    text-align: center;
+  padding: 20px 15px;
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: #333333;
+  text-align: center;
+}
+.kedvencek {
+  border: 3px dashed #ff4757;
+  background-color: #fff4f4;
+  border-radius: 15px;
+  padding: 20px;
+  margin: 20px;
+  gap: 20px;
+  display: flex;
+  flex-wrap: wrap;
+}
+.kedvencek::before {
+  content: "⭐ Kedvenc Poloskáim";
+  width: 100%;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 10px;
+  text-align: center;
 }

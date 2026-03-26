@@ -13,22 +13,29 @@ export default class Polos {
     this.szuloELEM = szuloELEM; /* publikus */
     this.megjelenit();
 
-    const utolsoKartya = this.szuloELEM.lastElementChild;
-    const buttonELEM = utolsoKartya.querySelector(".kartya:last-child button");
-    console.log(buttonELEM);
-    buttonELEM.addEventListener("click", function (event) {
-      console.log(event.target);
+const gombElem = this.szuloELEM.lastElementChild.querySelector("button");
+    gombElem.addEventListener("click", (event) => {
+      console.log("event.target", event.target);
+      console.log("this", this);
+      this.#obj.kedvenc = true;
+      this.sajatEsemeny();
     });
   }
   megjelenit() {
     let kod = `
         <div class="kartya">
             <img src="${this.#obj.kep}" alt="${this.#obj.nev}" />
-            <p>${this.#obj.nev}</p>
+            <p>${this.#obj.nev}
+            <span>${this.#obj.kedvenc ? "🪲" : "🪳"}</span></p>
             <button>Kedvenc ${this.#obj.nev}</button>
         </div>
     `;
     this.szuloELEM.insertAdjacentHTML("beforeend", kod);
+  }
+  sajatEsemeny() {
+    console.log("sajátesemény");
+    const e = new CustomEvent("kedvencekhez", { detail: this.#obj });
+    window.dispatchEvent(e);
   }
   getObj() {
     /* getter, privát adattagot adja vissza */
